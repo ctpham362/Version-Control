@@ -1,0 +1,7 @@
+The merging conflict was resolved by combining information from both readme.md, therefore, including both the student ID as well as the version number, on separate lines"
+
+The changes in C1 were correcting spelling and grammatical errorrs to have all the sentences make sense. Changes include: 
+Commit 1: Corrected misspelling of people in about.html under Staffing. Changed “poeple” to “people”. Removed extra “.” 
+Between qualified and staff and added space.
+Commit 2: Corrected code for “Our”…”do not slow down”, was missing “<” to complete </p>. Changed E-COMMERCE to E-Commerce to fit the rest of the page style. Corrected “form purchase online” to “from online purchases”.
+Commit 3: Corrected "peopele" to "people", corrected "soltions" to "solutions", corrected "expeireince" to "experience".
