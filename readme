@@ -1,0 +1,107 @@
+# 🔀 Version Control with Git & GitLab
+
+A hands-on project demonstrating core Git version control workflows including branching, committing, merging, conflict resolution, and tagging — using a simulated web development consulting scenario.
+
+> Built as part of **WGU D197 — Version Control**
+
+---
+
+## Overview
+
+This project simulates a real-world consulting engagement where multiple contributors work concurrently on the same codebase. It covers the full Git lifecycle from cloning a remote repository to resolving merge conflicts and tagging releases.
+
+---
+
+## Skills Demonstrated
+
+| Concept | What Was Practiced |
+|---|---|
+| Repository setup | Creating a GitLab subgroup and project |
+| Branching | Creating and switching between named branches (`Working`, `Test`) |
+| Cloning | Cloning a remote GitLab repo to a local machine via CLI |
+| Committing | Writing meaningful commit messages for incremental HTML changes |
+| Pushing | Pushing local branches to a remote GitLab repository |
+| Merge conflicts | Intentionally introducing and manually resolving a conflict in `README.md` |
+| Tagging | Tagging a release as `V.1.0.0` and pushing the tag to remote |
+| Retrospective | Logging git history and documenting the process in structured text files |
+
+---
+
+## Repository Structure
+
+```
+project-root/
+├── index.html
+├── about.html
+├── contact.html
+├── README.md
+└── retrospective/
+    ├── log.txt          ← output of `git log`
+    ├── summary.txt      ← merge conflict resolution summary + change descriptions
+    └── screenshots.pdf  ← documented evidence of all Git operations (parts A–F)
+```
+
+---
+
+## Git Workflow Summary
+
+### 1. Branching Strategy
+
+- `main` — initial project state cloned from GitLab template
+- `Working` — primary development branch; all HTML modifications committed here
+- `Test` — secondary branch used to simulate concurrent work and introduce a merge conflict
+
+### 2. Changes Made (Working Branch)
+
+Three HTML files were modified with meaningful, descriptive commit messages capturing the intent of each change.
+
+### 3. Merge Conflict Simulation
+
+A conflict was introduced by editing `README.md` on both the `Working` and `Test` branches independently, then merging `Test` into `Working`. The conflict was resolved manually by editing the conflicting section, then committing the resolution.
+
+### 4. Tagging
+
+After resolving the conflict, the `Working` branch was tagged as `V.1.0.0` to mark the stable release point.
+
+```bash
+git tag V.1.0.0
+git push origin V.1.0.0
+```
+
+---
+
+## Key Git Commands Used
+
+```bash
+# Clone the remote repository
+git clone <repository-url>
+
+# Create and switch to a new branch
+git checkout -b Working
+git checkout -b Test
+
+# Stage, commit, and push changes
+git add <file>
+git commit -m "meaningful message describing the change"
+git push origin Working
+
+# Merge and resolve conflicts
+git merge Test
+# (manually edit conflicting file)
+git add README.md
+git commit -m "Resolve merge conflict between Test and Working branches"
+
+# Tag a release
+git tag V.1.0.0
+git push origin V.1.0.0
+
+# Redirect git log to file
+git log > retrospective/log.txt
+```
+
+---
+
+
+## License
+
+This project was completed as an academic assessment for WGU. Shared for portfolio purposes only.
